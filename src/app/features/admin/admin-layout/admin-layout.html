@@ -558,6 +558,53 @@
               <span>Video Consulta</span>
             </a>
           }
+          <!-- Sprint 5 (CU37-CU48) -->
+          @if (authService.isDoctor()) {
+            <p class="px-3.5 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/50">Telemedicina avanzada</p>
+            <a routerLink="/admin/sala-espera" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">meeting_room</span><span>Sala de espera virtual</span></a>
+            <a routerLink="/admin/consultas-asincronas" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">forum</span><span>Consultas asíncronas</span></a>
+            <a routerLink="/admin/seguimiento-paciente" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">monitoring</span><span>Seguimiento en casa</span></a>
+            <a routerLink="/admin/exploracion-remota" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">monitor_heart</span><span>Exploración remota</span></a>
+            <a routerLink="/admin/fhir" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">swap_horiz</span><span>Intercambio FHIR</span></a>
+          }
+          @if (authService.isRecepcion()) {
+            <p class="px-3.5 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/50">Telemedicina avanzada</p>
+            <a routerLink="/admin/riesgo-inasistencia" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">event_busy</span><span>Riesgo de inasistencia</span></a>
+            <a routerLink="/admin/revision-identidad" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">badge</span><span>Revisión de identidad</span></a>
+          }
+          @if (!tenantService.isSuperAdmin() && authService.isAdmin()) {
+            <p class="px-3.5 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/50">Telemedicina avanzada</p>
+            <a routerLink="/admin/consentimientos" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">verified_user</span><span>Consentimientos</span></a>
+            <a routerLink="/admin/vigilancia-epidemiologica" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">coronavirus</span><span>Vigilancia epidemiológica</span></a>
+            <a routerLink="/admin/riesgo-inasistencia" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">event_busy</span><span>Riesgo de inasistencia</span></a>
+            <a routerLink="/admin/revision-identidad" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">badge</span><span>Revisión de identidad</span></a>
+            <a routerLink="/admin/fhir" routerLinkActive="panel-link-active bg-white/15 text-white font-semibold border-l-4 border-secondary-fixed shadow-xs" (click)="closeSidebar()"
+              class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px]">swap_horiz</span><span>Intercambio FHIR</span></a>
+          }
+
           @if (!tenantService.isSuperAdmin() && authService.isAdmin()) {
             <a
               routerLink="/admin/configuracion-entidad"

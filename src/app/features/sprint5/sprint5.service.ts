@@ -7,11 +7,14 @@ export interface EntradaSala { id: number; id_cita: number; paciente: string; ho
   resultado: Record<string, string>; ingreso_en: string; }
 export interface ResultadoRppg { lpm: number | null; rpm: number | null; calidad: number; registrado: boolean; mensaje: string | null; }
 export interface ConsultaAsincrona { id: number; descripcion: string; prioridad: 'ALTA' | 'MEDIA' | 'BAJA';
-  puntaje_ia: number; estado: string; respuesta: string | null; plazo: string; vencida: boolean; }
+  puntaje_ia: number; estado: string; respuesta: string | null; plazo: string; vencida: boolean;
+  fotos: string[]; paciente: string | null; creado_en: string | null; }
 export interface Riesgo { id_cita: number; probabilidad: number; nivel: 'ALTO' | 'MEDIO' | 'BAJO';
-  factores: Record<string, number>; accion: string | null; }
-export interface Alerta { id: number; codigo_cie: string; semana: string; casos: number; umbral: number; estado: string; }
-export interface Verificacion { id: number; id_paciente: number; similitud: number | null; intentos: number; estado: string; }
+  factores: Record<string, number>; accion: string | null;
+  paciente: string | null; fecha: string | null; hora: string | null; modalidad: string | null; }
+export interface Alerta { id: number; codigo_cie: string; semana: string; casos: number; umbral: number; estado: string; enfermedad: string; }
+export interface Verificacion { id: number; id_paciente: number; similitud: number | null; intentos: number; estado: string; paciente: string | null; }
+export interface PacienteBusqueda { id_paciente: number; nombre: string; ci: string; }
 export interface ConsentimientoResumen { id: number; tipo: string; version: number; estado: string; firmado_en: string; }
 
 /** Cliente HTTP de los CU37-CU48 (el interceptor agrega el token y el tenant). */
@@ -20,6 +23,7 @@ export class Sprint5Service {
   private readonly http = inject(HttpClient);
   private get api(): string { return `${environment.apiUrl}/api/v1`; }
 
+  buscarPacientes(q: string) { return this.http.get<PacienteBusqueda[]>(`${this.api}/sprint5/pacientes`, { params: { q } }); }
   // CU37
   publicarPlantilla(tipo: string, texto: string) { return this.http.post(`${this.api}/consentimientos/plantillas`, { tipo, texto }); }
   plantillaVigente(tipo = 'TELECONSULTA') { return this.http.get<{ id: number; version: number; texto: string }>(`${this.api}/consentimientos/plantilla-vigente`, { params: { tipo } }); }
@@ -58,5 +62,6 @@ export function mensajeError(e: { error?: { detail?: unknown } }): string {
   const d = e?.error?.detail;
   if (typeof d === 'string') return d;
   if (d && typeof d === 'object' && 'mensaje' in d) return String((d as { mensaje: string }).mensaje);
+  if ((e as { status?: number })?.status === 0) return 'Sin conexión con el servidor. Espere un momento y vuelva a intentar.';
   return 'No se pudo completar la operación';
 }
