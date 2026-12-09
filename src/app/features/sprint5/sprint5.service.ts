@@ -40,7 +40,7 @@ export class Sprint5Service {
   guardarCaptura(idCita: number, imagenPng: string, nota?: string) { return this.http.post<{ id: number }>(`${this.api}/teleconsulta/${idCita}/capturas`, { imagen_png: imagenPng, nota }); }
   // CU42 / CU44
   movilidad(idPaciente: number) { return this.http.get<{ articulacion: string; angulo_max: number; medido_en: string }[]>(`${this.api}/exploracion/movilidad/${idPaciente}`); }
-  tos(idPaciente: number) { return this.http.get<{ clase: string; confianza: number; episodios: number; creado_en: string }[]>(`${this.api}/analisis-tos/${idPaciente}`); }
+  tos(idPaciente: number) { return this.http.get<{ clase: string; confianza: number; episodios: number; creado_en: string; salud?: string | null }[]>(`${this.api}/analisis-tos/${idPaciente}`); }
   // CU43
   bandejaAsincrona() { return this.http.get<ConsultaAsincrona[]>(`${this.api}/consultas-asincronas`); }
   responder(id: number, respuesta: string) { return this.http.post(`${this.api}/consultas-asincronas/${id}/responder`, { respuesta }); }

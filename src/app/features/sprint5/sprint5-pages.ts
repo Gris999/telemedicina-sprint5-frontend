@@ -27,7 +27,7 @@ const CHIP: Record<string, [string, string]> = {
   CORRECTO: ['Funciona', 'verde'], ADVERTENCIA: ['Lento', 'ambar'], ERROR: ['No funciona', 'rojo'],
   ALTA: ['Urgente', 'rojo'], MEDIA: ['Media', 'ambar'], BAJA: ['Sin urgencia', 'verde'],
   ALTO: ['Riesgo alto', 'rojo'], MEDIO: ['Riesgo medio', 'ambar'], BAJO: ['Riesgo bajo', 'verde'],
-  SECA: ['Tos seca', 'gris'], NO_CONCLUYENTE: ['No concluyente', 'ambar'], PRODUCTIVA: ['Tos con flema', 'gris'], ACTIVA: ['Activa', 'rojo'], ATENDIDA: ['Atendida', 'verde'],
+  SECA: ['Tos seca', 'gris'], SANA: ['Suena sana', 'verde'], CON_SIGNOS: ['Signos respiratorios', 'ambar'], NO_CONCLUYENTE: ['No concluyente', 'ambar'], PRODUCTIVA: ['Tos con flema', 'gris'], ACTIVA: ['Activa', 'rojo'], ATENDIDA: ['Atendida', 'verde'],
   RECORDATORIO: ['Recordatorio enviado', 'verde'], REASIGNADA: ['Cupo liberado', 'gris'], REASIGNAR: ['Cupo liberado', 'gris'],
 };
 
@@ -204,8 +204,8 @@ export class ExploracionRemota implements OnInit, OnChanges {
 <td><div style="background:#e5e7eb;border-radius:6px;width:160px;height:10px"><div [style.width.%]="pct(m)" style="background:#1d4ed8;height:10px;border-radius:6px"></div></div> {{pct(m)}} %</td></tr></table>
 <div class="vacio" *ngIf="!movilidad().length">El paciente aún no registró mediciones de movilidad.</div>
 <h3>Análisis de tos</h3>
-<table *ngIf="tos().length"><tr><th>Fecha</th><th>Resultado</th><th>Seguridad de la IA</th><th>Toses detectadas</th></tr>
-<tr *ngFor="let t of tos()"><td>{{t.creado_en | date:'dd/MM/yyyy HH:mm'}}</td><td><app-s5-chip [v]="t.clase"/></td><td>{{t.confianza | percent}}</td><td>{{t.episodios}}</td></tr></table>
+<table *ngIf="tos().length"><tr><th>Fecha</th><th>Tipo</th><th>¿Suena sana?</th><th>Seguridad de la IA</th><th>Toses detectadas</th></tr>
+<tr *ngFor="let t of tos()"><td>{{t.creado_en | date:'dd/MM/yyyy HH:mm'}}</td><td><app-s5-chip [v]="t.clase"/></td><td><app-s5-chip [v]="t.salud ?? '–'"/></td><td>{{t.confianza | percent}}</td><td>{{t.episodios}}</td></tr></table>
 <div class="vacio" *ngIf="!tos().length">El paciente aún no grabó su tos.</div>
 <p style="color:#64748b;font-size:13px">Los resultados de IA son orientativos y deben interpretarse junto con la evaluación clínica.</p>
 </ng-container>
@@ -213,7 +213,7 @@ export class ExploracionRemota implements OnInit, OnChanges {
 export class SeguimientoPaciente {
   private api = inject(Sprint5Service); id = 0; error = signal('');
   movilidad = signal<{ articulacion: string; angulo_max: number; medido_en: string }[]>([]);
-  tos = signal<{ clase: string; confianza: number; episodios: number; creado_en: string }[]>([]);
+  tos = signal<{ clase: string; confianza: number; episodios: number; creado_en: string; salud?: string | null }[]>([]);
   private normal: Record<string, number> = { HOMBRO: 180, CODO: 150, RODILLA: 135, CADERA: 120, MUNECA: 80 };
   nombreArt(a: string) { return ({ HOMBRO: 'Hombro', CODO: 'Codo', RODILLA: 'Rodilla', CADERA: 'Cadera', MUNECA: 'Muñeca' } as Record<string, string>)[a] ?? a; }
   pct(m: { articulacion: string; angulo_max: number }) { return Math.min(100, Math.round(m.angulo_max / (this.normal[m.articulacion] ?? 180) * 100)); }
