@@ -140,9 +140,10 @@ export class RevisionIdentidad implements OnInit {
 <button class="sec" (click)="guardarCaptura()">Capturar y guardar anotación</button>
 <button class="sec" (click)="limpiar()">Borrar trazos</button>
 <input placeholder="Nota para la captura (opcional)" [(ngModel)]="nota" style="min-width:260px"></div>
-<div *ngIf="resultado() as r" class="caja" [class.bien]="!r.mensaje" [class.aviso]="r.mensaje">
-<b>Pulso: {{r.lpm ?? '–'}} latidos/min · Respiración: {{r.rpm ?? '–'}} por min</b>
-<div>Calidad de la señal: {{r.calidad >= 0.7 ? 'buena' : r.calidad >= 0.4 ? 'regular' : 'mala'}}{{r.mensaje ? ' – ' + r.mensaje : ''}}</div>
+<div *ngIf="resultado() as r" class="caja" [class.bien]="r.registrado" [class.aviso]="!r.registrado">
+<b *ngIf="r.registrado">Pulso: {{r.lpm}} latidos/min · Respiración: {{r.rpm ?? 'no se pudo medir'}}{{r.rpm ? ' por min' : ''}}</b>
+<b *ngIf="!r.registrado">No se pudo medir con seguridad</b>
+<div>{{r.registrado ? 'Señal clara y estable: valor guardado en la consulta.' : r.mensaje}}</div>
 <small>Estimación orientativa por cámara (rPPG); no reemplaza un oxímetro o tensiómetro.</small></div><p class="err">{{error()}}</p><p class="ok">{{info()}}</p></div>` })
 export class ExploracionRemota implements OnInit, OnChanges {
   @ViewChild('video', { static: true }) video!: ElementRef<HTMLVideoElement>;

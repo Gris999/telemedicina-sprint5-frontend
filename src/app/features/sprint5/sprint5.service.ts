@@ -5,7 +5,7 @@ import { environment } from '../../../environments/environment';
 
 export interface EntradaSala { id: number; id_cita: number; paciente: string; hora: string | null;
   resultado: Record<string, string>; ingreso_en: string; }
-export interface ResultadoRppg { lpm: number | null; rpm: number | null; calidad: number; registrado: boolean; mensaje: string | null; }
+export interface ResultadoRppg { lpm: number | null; rpm: number | null; calidad: number; consistencia?: number; registrado: boolean; mensaje: string | null; }
 export interface ConsultaAsincrona { id: number; descripcion: string; prioridad: 'ALTA' | 'MEDIA' | 'BAJA';
   puntaje_ia: number; estado: string; respuesta: string | null; plazo: string; vencida: boolean;
   fotos: string[]; paciente: string | null; creado_en: string | null; }
