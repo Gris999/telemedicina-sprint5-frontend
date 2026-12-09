@@ -27,7 +27,7 @@ const CHIP: Record<string, [string, string]> = {
   CORRECTO: ['Funciona', 'verde'], ADVERTENCIA: ['Lento', 'ambar'], ERROR: ['No funciona', 'rojo'],
   ALTA: ['Urgente', 'rojo'], MEDIA: ['Media', 'ambar'], BAJA: ['Sin urgencia', 'verde'],
   ALTO: ['Riesgo alto', 'rojo'], MEDIO: ['Riesgo medio', 'ambar'], BAJO: ['Riesgo bajo', 'verde'],
-  SECA: ['Tos seca', 'gris'], PRODUCTIVA: ['Tos con flema', 'gris'], ACTIVA: ['Activa', 'rojo'], ATENDIDA: ['Atendida', 'verde'],
+  SECA: ['Tos seca', 'gris'], NO_CONCLUYENTE: ['No concluyente', 'ambar'], PRODUCTIVA: ['Tos con flema', 'gris'], ACTIVA: ['Activa', 'rojo'], ATENDIDA: ['Atendida', 'verde'],
   RECORDATORIO: ['Recordatorio enviado', 'verde'], REASIGNADA: ['Cupo liberado', 'gris'], REASIGNAR: ['Cupo liberado', 'gris'],
 };
 
