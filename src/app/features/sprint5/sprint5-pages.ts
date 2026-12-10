@@ -22,6 +22,22 @@ const ESTILO = `.s5{max-width:1100px;margin:24px auto;padding:28px;font-family:i
 .s5 .caja.bien{background:#f0fdf4;border-color:#bbf7d0}.s5 .caja.aviso{background:#fffbeb;border-color:#fde68a}.s5 .caja.mal{background:#fef2f2;border-color:#fecaca}
 .s5 .tarjeta{border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:12px}
 .s5 .fotos img{width:110px;height:110px;object-fit:cover;border-radius:10px;margin:6px 6px 0 0;cursor:zoom-in;border:1px solid #e5e7eb}`;
+const ESTILO_CHIP = `.s5{max-width:1100px;margin:24px auto;padding:28px;font-family:inherit;background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:24px;font-weight:700;color:#0f2b5b;margin:0 0 6px}h3{font-size:16px;font-weight:600;margin:22px 0 8px;color:#0f2b5b}
+.intro{color:#475569;margin:0 0 20px;line-height:1.5;max-width:820px}
+input,select,textarea{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;margin:4px 8px 8px 0;font:inherit}label{margin-right:8px;font-weight:500}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #e5e7eb;text-align:left;vertical-align:middle}
+th{background:#f8fafc;font-weight:600;color:#334155;font-size:13px}
+button{padding:8px 14px;border-radius:8px;border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;cursor:pointer;margin:2px 4px 2px 0;font-weight:500}
+button:disabled{opacity:.5;cursor:not-allowed}button.sec{background:#fff;color:#1d4ed8}button.peligro{background:#fff;color:#b91c1c;border-color:#b91c1c}
+.err{color:#b91c1c}.ok{color:#15803d}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.verde{background:#dcfce7;color:#166534}.ambar{background:#fef3c7;color:#92400e}.rojo{background:#fee2e2;color:#991b1b}.gris{background:#f1f5f9;color:#475569}
+.vacio{padding:28px;text-align:center;color:#64748b;background:#f8fafc;border-radius:12px;margin-top:8px}
+.caja{padding:14px 16px;border-radius:12px;margin:12px 0;background:#eff6ff;border:1px solid #bfdbfe}
+.caja.bien{background:#f0fdf4;border-color:#bbf7d0}.caja.aviso{background:#fffbeb;border-color:#fde68a}.caja.mal{background:#fef2f2;border-color:#fecaca}
+.tarjeta{border:1px solid #e5e7eb;border-radius:12px;padding:16px;margin-bottom:12px}
+.fotos img{width:110px;height:110px;object-fit:cover;border-radius:10px;margin:6px 6px 0 0;cursor:zoom-in;border:1px solid #e5e7eb}`;
 
 const CHIP: Record<string, [string, string]> = {
   CORRECTO: ['Funciona', 'verde'], ADVERTENCIA: ['Lento', 'ambar'], ERROR: ['No funciona', 'rojo'],
@@ -32,7 +48,7 @@ const CHIP: Record<string, [string, string]> = {
 };
 
 /** Etiqueta de color con texto entendible en lugar del código interno. */
-@Component({ selector: 'app-s5-chip', standalone: true, styles: [ESTILO.replace(/\.s5 /g, '')],
+@Component({ selector: 'app-s5-chip', standalone: true, styles: [ESTILO_CHIP],
   template: `<span class="chip" [class]="'chip ' + (c()[1])">{{c()[0]}}</span>` })
 export class ChipS5 { @Input() v: string | null = ''; c() { return CHIP[(this.v ?? '').toUpperCase()] ?? [this.v ?? '–', 'gris']; } }
 
