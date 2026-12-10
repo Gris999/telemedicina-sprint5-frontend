@@ -11,7 +11,7 @@ self.addEventListener('push', (event) => {
     }
   }
 
-  const title = payload.title || 'Hospital San Juan de Dios - Telemedicina';
+  const title = payload.title || 'VitaRed - Telemedicina';
   const options = {
     body: payload.body || 'Tienes una nueva notificación disponible.',
     icon: payload.icon || '/favicon.ico',
