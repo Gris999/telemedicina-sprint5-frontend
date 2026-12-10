@@ -140,7 +140,7 @@ export class Home implements OnInit {
     {
       icon: 'verified_user',
       title: 'Respaldo Institucional',
-      description: 'Avalado por la trayectoria del Hospital San Juan de Dios.'
+      description: 'Avalado por la trayectoria del VitaRed.'
     }
   ];
 }

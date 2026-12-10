@@ -15,7 +15,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
-    title: 'Hospital San Juan de Dios - Telemedicina',
+    title: 'VitaRed - Telemedicina',
   },
   // =========================================================================
   // 0. CU32: ONBOARDING INSTITUCIONAL PÚBLICO
@@ -26,7 +26,7 @@ export const routes: Routes = [
       import('./features/tenants/public-onboarding/public-onboarding.component').then(
         (m) => m.PublicOnboardingComponent
       ),
-    title: 'Hospital San Juan de Dios - Solicitud de Alta Institucional',
+    title: 'VitaRed - Solicitud de Alta Institucional',
   },
   {
     path: 'seguimiento-solicitud',
@@ -38,23 +38,23 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
-    title: 'Hospital San Juan de Dios - Iniciar Sesión',
+    title: 'VitaRed - Iniciar Sesión',
   },
   {
     path: 'logout',
     loadComponent: () => import('./features/auth/logout/logout').then((m) => m.Logout),
-    title: 'Hospital San Juan de Dios - Cierre de Sesión',
+    title: 'VitaRed - Cierre de Sesión',
   },
   {
     path: 'register',
     loadComponent: () => import('./features/auth/register/register').then((m) => m.Register),
-    title: 'Hospital San Juan de Dios - Crear Cuenta',
+    title: 'VitaRed - Crear Cuenta',
   },
   {
     path: 'recuperar',
     loadComponent: () =>
       import('./features/auth/password-recovery/recover/recover').then((m) => m.Recover),
-    title: 'Hospital San Juan de Dios - Recuperar Contraseña',
+    title: 'VitaRed - Recuperar Contraseña',
   },
   {
     path: 'cambiar-contrasena-temporal',
@@ -62,7 +62,7 @@ export const routes: Routes = [
       import('./features/auth/change-temporary-password/change-temporary-password').then(
         (m) => m.ChangeTemporaryPassword,
       ),
-    title: 'Hospital San Juan de Dios - Cambiar Contraseña Temporal',
+    title: 'VitaRed - Cambiar Contraseña Temporal',
   },
   {
     path: 'recuperar-contrasena',
@@ -70,21 +70,21 @@ export const routes: Routes = [
       import('./features/auth/password-recovery/reset-password/reset-password').then(
         (m) => m.ResetPassword,
       ),
-    title: 'Hospital San Juan de Dios - Restablecer Contraseña',
+    title: 'VitaRed - Restablecer Contraseña',
   },
   {
     path: 'usuarios',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/auth/users-management/users-page/users-page').then((m) => m.UsersPage),
-    title: 'Hospital San Juan de Dios - Gestión de Usuarios',
+    title: 'VitaRed - Gestión de Usuarios',
   },
   {
     path: 'roles',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/auth/roles-permissions/roles-page/roles-page').then((m) => m.RolesPage),
-    title: 'Hospital San Juan de Dios - Roles y Permisos',
+    title: 'VitaRed - Roles y Permisos',
   },
   {
     path: 'bitacora',
@@ -123,7 +123,7 @@ export const routes: Routes = [
         canActivate: [adminOnlyGuard],
         loadComponent: () =>
           import('./features/admin/admin-dashboard/admin-dashboard').then((m) => m.AdminDashboard),
-        title: 'Hospital San Juan de Dios - Panel Administrador',
+        title: 'VitaRed - Panel Administrador',
       },
       {
         path: 'planes',
@@ -136,7 +136,7 @@ export const routes: Routes = [
         canActivate: [superAdminGuard],
         loadComponent: () =>
           import('./features/admin/clinicas/clinicas-list').then((m) => m.ClinicasList),
-        title: 'Hospital San Juan de Dios - Gestión de Clínicas',
+        title: 'VitaRed - Gestión de Clínicas',
       },
       {
         path: 'tenants',
@@ -145,7 +145,7 @@ export const routes: Routes = [
           import('./features/tenants/tenant-management/tenant-management.component').then(
             (m) => m.TenantManagementComponent
           ),
-        title: 'Hospital San Juan de Dios - Gestión de Tenants',
+        title: 'VitaRed - Gestión de Tenants',
       },
       {
         path: 'tenant-requests',
@@ -154,7 +154,7 @@ export const routes: Routes = [
           import('./features/tenants/tenant-management/tenant-management.component').then(
             (m) => m.TenantManagementComponent
           ),
-        title: 'Hospital San Juan de Dios - Solicitudes de Ingreso',
+        title: 'VitaRed - Solicitudes de Ingreso',
       },
       {
         path: 'suscripcion',
@@ -163,7 +163,7 @@ export const routes: Routes = [
           import('./features/tenants/subscription-payment/subscription-payment.component').then(
             (m) => m.SubscriptionPaymentComponent
           ),
-        title: 'Hospital San Juan de Dios - Suscripción y Pagos',
+        title: 'VitaRed - Suscripción y Pagos',
       },
       {
         path: 'consumo',
@@ -181,7 +181,7 @@ export const routes: Routes = [
           import('./features/tenants/deactivation-request/deactivation-request.component').then(
             (m) => m.DeactivationRequestComponent
           ),
-        title: 'Hospital San Juan de Dios - Solicitar Baja de Entidad',
+        title: 'VitaRed - Solicitar Baja de Entidad',
       },
       {
         path: 'usuarios',
@@ -190,7 +190,7 @@ export const routes: Routes = [
           import('./features/auth/users-management/users-page/users-page').then(
             (m) => m.UsersPage,
           ),
-        title: 'Hospital San Juan de Dios - Gestión de Usuarios',
+        title: 'VitaRed - Gestión de Usuarios',
       },
       {
         path: 'roles',
@@ -199,7 +199,7 @@ export const routes: Routes = [
           import('./features/auth/roles-permissions/roles-page/roles-page').then(
             (m) => m.RolesPage,
           ),
-        title: 'Hospital San Juan de Dios - Roles y Permisos',
+        title: 'VitaRed - Roles y Permisos',
       },
       {
         path: 'medicos/vinculaciones',
@@ -208,7 +208,7 @@ export const routes: Routes = [
           import('./features/appointments/doctor-entity-links/admin/doctor-entity-links-admin').then(
             (m) => m.DoctorEntityLinksAdmin,
           ),
-        title: 'Hospital San Juan de Dios - Vínculos Médicos',
+        title: 'VitaRed - Vínculos Médicos',
       },
       {
         path: 'medicos',
@@ -217,7 +217,7 @@ export const routes: Routes = [
           import('./features/appointments/doctor-profile/medicos-list/medicos-list').then(
             (m) => m.MedicosList,
           ),
-        title: 'Hospital San Juan de Dios - Directorio Médico',
+        title: 'VitaRed - Directorio Médico',
       },
       {
         path: 'medicos/nuevo',
@@ -226,7 +226,7 @@ export const routes: Routes = [
           import('./features/appointments/doctor-profile/medico-nuevo/medico-nuevo').then(
             (m) => m.MedicoNuevo,
           ),
-        title: 'Hospital San Juan de Dios - Nuevo Perfil Médico',
+        title: 'VitaRed - Nuevo Perfil Médico',
       },
       {
         path: 'medicos/:id',
@@ -235,7 +235,7 @@ export const routes: Routes = [
           import('./features/appointments/doctor-profile/medico-detail/medico-detail').then(
             (m) => m.MedicoDetail,
           ),
-        title: 'Hospital San Juan de Dios - Perfil Médico',
+        title: 'VitaRed - Perfil Médico',
       },
       {
         path: 'pacientes',
@@ -244,7 +244,7 @@ export const routes: Routes = [
           import('./features/medical-records/patient-profile/patient-list/patient-list').then(
             (m) => m.PatientList,
           ),
-        title: 'Hospital San Juan de Dios - Lista de Pacientes',
+        title: 'VitaRed - Lista de Pacientes',
       },
       {
         path: 'pacientes/nuevo',
@@ -253,7 +253,7 @@ export const routes: Routes = [
           import('./features/medical-records/patient-profile/patient-form/patient-form').then(
             (m) => m.PatientForm,
           ),
-        title: 'Hospital San Juan de Dios - Nuevo Paciente',
+        title: 'VitaRed - Nuevo Paciente',
       },
       {
         path: 'pacientes/:id/editar',
@@ -262,7 +262,7 @@ export const routes: Routes = [
           import('./features/medical-records/patient-profile/patient-form/patient-form').then(
             (m) => m.PatientForm,
           ),
-        title: 'Hospital San Juan de Dios - Editar Paciente',
+        title: 'VitaRed - Editar Paciente',
       },
       {
         path: 'pacientes/:id',
@@ -271,7 +271,7 @@ export const routes: Routes = [
           import('./features/medical-records/patient-profile/patient-detail/patient-detail').then(
             (m) => m.PatientDetail,
           ),
-        title: 'Hospital San Juan de Dios - Expediente del Paciente',
+        title: 'VitaRed - Expediente del Paciente',
       },
       {
         path: 'pacientes/:id/hce',
@@ -280,7 +280,7 @@ export const routes: Routes = [
           import('./features/medical-records/hce/hce-timeline/hce-timeline').then(
             (m) => m.HceTimeline,
           ),
-        title: 'Hospital San Juan de Dios - Historia Clínica Electrónica',
+        title: 'VitaRed - Historia Clínica Electrónica',
       },
       {
         path: 'pacientes/:id/consultas/nueva',
@@ -289,21 +289,21 @@ export const routes: Routes = [
           import('./features/medical-records/hce/consulta-editor/consulta-editor').then(
             (m) => m.ConsultaEditor,
           ),
-        title: 'Hospital San Juan de Dios - Registrar Consulta Médica',
+        title: 'VitaRed - Registrar Consulta Médica',
       },
       {
         path: 'consultas',
         canActivate: [staffGuard],
         loadComponent: () =>
           import('./features/appointments/consultas/consultas').then((m) => m.ConsultasComponent),
-        title: 'Hospital San Juan de Dios - Consultas y Citas',
+        title: 'VitaRed - Consultas y Citas',
       },
       {
         path: 'inicio-medico',
         canActivate: [staffGuard],
         loadComponent: () =>
           import('./features/admin/medico-inicio/medico-inicio').then((m) => m.MedicoInicio),
-        title: 'Hospital San Juan de Dios - Inicio Médico',
+        title: 'VitaRed - Inicio Médico',
       },
       {
         path: 'agenda',
@@ -312,7 +312,7 @@ export const routes: Routes = [
           import('./features/appointments/agenda/medical-agenda-page/medical-agenda-page').then(
             (m) => m.MedicalAgendaPage,
           ),
-        title: 'Hospital San Juan de Dios - Agenda Médica',
+        title: 'VitaRed - Agenda Médica',
       },
       {
         path: 'consulta-virtual',
@@ -321,7 +321,7 @@ export const routes: Routes = [
           import('./features/admin/consulta-virtual/consulta-virtual').then(
             (m) => m.ConsultaVirtualComponent,
           ),
-        title: 'Hospital San Juan de Dios - Consulta Virtual',
+        title: 'VitaRed - Consulta Virtual',
       },
       {
         path: 'cola',
@@ -330,61 +330,61 @@ export const routes: Routes = [
           import('./features/appointments/live-queue/cola-operativa/cola-operativa').then(
             (m) => m.ColaOperativa,
           ),
-        title: 'Hospital San Juan de Dios - Fila Virtual del Día',
+        title: 'VitaRed - Fila Virtual del Día',
       },
       {
         path: 'consentimientos',
         canActivate: [staffGuard],
         loadComponent: () => import('./features/sprint5/sprint5-pages').then((m) => m.PlantillasConsentimiento),
-        title: 'Hospital San Juan de Dios - Sprint 5',
+        title: 'VitaRed - Sprint 5',
       },
       {
         path: 'sala-espera',
         canActivate: [staffGuard],
         loadComponent: () => import('./features/sprint5/sprint5-pages').then((m) => m.SalaEsperaMedico),
-        title: 'Hospital San Juan de Dios - Sprint 5',
+        title: 'VitaRed - Sprint 5',
       },
       {
         path: 'revision-identidad',
         canActivate: [staffGuard],
         loadComponent: () => import('./features/sprint5/sprint5-pages').then((m) => m.RevisionIdentidad),
-        title: 'Hospital San Juan de Dios - Sprint 5',
+        title: 'VitaRed - Sprint 5',
       },
       {
         path: 'exploracion-remota',
         canActivate: [staffGuard],
         loadComponent: () => import('./features/sprint5/sprint5-pages').then((m) => m.ExploracionRemota),
-        title: 'Hospital San Juan de Dios - Sprint 5',
+        title: 'VitaRed - Sprint 5',
       },
       {
         path: 'seguimiento-paciente',
         canActivate: [staffGuard],
         loadComponent: () => import('./features/sprint5/sprint5-pages').then((m) => m.SeguimientoPaciente),
-        title: 'Hospital San Juan de Dios - Sprint 5',
+        title: 'VitaRed - Sprint 5',
       },
       {
         path: 'consultas-asincronas',
         canActivate: [staffGuard],
         loadComponent: () => import('./features/sprint5/sprint5-pages').then((m) => m.BandejaAsincrona),
-        title: 'Hospital San Juan de Dios - Sprint 5',
+        title: 'VitaRed - Sprint 5',
       },
       {
         path: 'riesgo-inasistencia',
         canActivate: [staffGuard],
         loadComponent: () => import('./features/sprint5/sprint5-pages').then((m) => m.PanelInasistencias),
-        title: 'Hospital San Juan de Dios - Sprint 5',
+        title: 'VitaRed - Sprint 5',
       },
       {
         path: 'vigilancia-epidemiologica',
         canActivate: [staffGuard],
         loadComponent: () => import('./features/sprint5/sprint5-pages').then((m) => m.VigilanciaEpidemiologica),
-        title: 'Hospital San Juan de Dios - Sprint 5',
+        title: 'VitaRed - Sprint 5',
       },
       {
         path: 'fhir',
         canActivate: [staffGuard],
         loadComponent: () => import('./features/sprint5/sprint5-pages').then((m) => m.IntercambioFhir),
-        title: 'Hospital San Juan de Dios - Sprint 5',
+        title: 'VitaRed - Sprint 5',
       },
       {
         path: 'lista-espera',
@@ -394,7 +394,7 @@ export const routes: Routes = [
           import('./features/appointments/waitlist/gestion-lista-espera/gestion-lista-espera').then(
             (m) => m.GestionListaEspera,
           ),
-        title: 'Hospital San Juan de Dios - Lista de Espera',
+        title: 'VitaRed - Lista de Espera',
       },
       {
         path: 'fichas',
@@ -403,7 +403,7 @@ export const routes: Routes = [
           import('./features/medical-records/fichas/ficha-list/ficha-list').then(
             (m) => m.FichaListComponent,
           ),
-        title: 'Hospital San Juan de Dios - Fichas Médicas',
+        title: 'VitaRed - Fichas Médicas',
       },
       {
         path: 'fichas/nueva',
@@ -412,7 +412,7 @@ export const routes: Routes = [
           import('./features/medical-records/fichas/ficha-emision/ficha-emision').then(
             (m) => m.FichaEmisionComponent,
           ),
-        title: 'Hospital San Juan de Dios - Emitir Ficha Médica',
+        title: 'VitaRed - Emitir Ficha Médica',
       },
       {
         path: 'fichas/:id',
@@ -421,7 +421,7 @@ export const routes: Routes = [
           import('./features/medical-records/fichas/ficha-detalle/ficha-detalle').then(
             (m) => m.FichaDetalleComponent,
           ),
-        title: 'Hospital San Juan de Dios - Expediente Ficha Médica',
+        title: 'VitaRed - Expediente Ficha Médica',
       },
 
       // CU10: Órdenes de Laboratorio (bajo /admin para mantener sidebar izquierdo)
@@ -432,7 +432,7 @@ export const routes: Routes = [
           import('./features/medical-records/laboratory-orders/components/laboratory-order-list/laboratory-order-list').then(
             (m) => m.LaboratoryOrderList,
           ),
-        title: 'Hospital San Juan de Dios - Órdenes de Laboratorio',
+        title: 'VitaRed - Órdenes de Laboratorio',
       },
       {
         path: 'ordenes-laboratorio/nueva',
@@ -441,7 +441,7 @@ export const routes: Routes = [
           import('./features/medical-records/laboratory-orders/components/laboratory-order-form/laboratory-order-form').then(
             (m) => m.LaboratoryOrderForm,
           ),
-        title: 'Hospital San Juan de Dios - Nueva Orden de Laboratorio',
+        title: 'VitaRed - Nueva Orden de Laboratorio',
       },
       {
         path: 'ordenes-laboratorio/:id',
@@ -450,7 +450,7 @@ export const routes: Routes = [
           import('./features/medical-records/laboratory-orders/components/laboratory-order-detail/laboratory-order-detail').then(
             (m) => m.LaboratoryOrderDetail,
           ),
-        title: 'Hospital San Juan de Dios - Detalle Orden de Laboratorio',
+        title: 'VitaRed - Detalle Orden de Laboratorio',
       },
       {
         path: 'ordenes-laboratorio/:id/editar',
@@ -459,7 +459,7 @@ export const routes: Routes = [
           import('./features/medical-records/laboratory-orders/components/laboratory-order-form/laboratory-order-form').then(
             (m) => m.LaboratoryOrderForm,
           ),
-        title: 'Hospital San Juan de Dios - Editar Orden de Laboratorio',
+        title: 'VitaRed - Editar Orden de Laboratorio',
       },
 
       // CU12: Documentos Clínicos (bajo /admin para mantener sidebar izquierdo)
@@ -470,7 +470,7 @@ export const routes: Routes = [
           import('./features/medical-records/documentos/components/document-list/document-list').then(
             (m) => m.DocumentList,
           ),
-        title: 'Hospital San Juan de Dios - Documentos Clínicos',
+        title: 'VitaRed - Documentos Clínicos',
       },
       {
         path: 'documentos/:id',
@@ -479,7 +479,7 @@ export const routes: Routes = [
           import('./features/medical-records/documentos/components/document-detail/document-detail').then(
             (m) => m.DocumentDetail,
           ),
-        title: 'Hospital San Juan de Dios - Detalle de Documento',
+        title: 'VitaRed - Detalle de Documento',
       },
 
       // CU11: Resultados de Laboratorio (carga manual, consulta, revisión de pendientes). Rutas estáticas antes de ':id'.
@@ -491,7 +491,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/resultados-laboratorio/components/laboratory-result-list/laboratory-result-list'
           ).then((m) => m.LaboratoryResultList),
-        title: 'Hospital San Juan de Dios - Resultados de Laboratorio',
+        title: 'VitaRed - Resultados de Laboratorio',
       },
       {
         path: 'resultados-laboratorio/nuevo',
@@ -501,7 +501,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/resultados-laboratorio/components/laboratory-result-form/laboratory-result-form'
           ).then((m) => m.LaboratoryResultForm),
-        title: 'Hospital San Juan de Dios - Cargar Resultado de Laboratorio',
+        title: 'VitaRed - Cargar Resultado de Laboratorio',
       },
       {
         path: 'resultados-laboratorio/revision',
@@ -511,7 +511,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/resultados-laboratorio/components/laboratory-result-review/laboratory-result-review'
           ).then((m) => m.LaboratoryResultReview),
-        title: 'Hospital San Juan de Dios - Revisión de Resultados Pendientes',
+        title: 'VitaRed - Revisión de Resultados Pendientes',
       },
       // CU11 (bloque B): fuentes, importación por lote, informe y reintento. Exigen lab_results:sync.
       {
@@ -522,7 +522,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/resultados-laboratorio/components/laboratory-sources/laboratory-sources'
           ).then((m) => m.LaboratorySources),
-        title: 'Hospital San Juan de Dios - Fuentes de Laboratorio',
+        title: 'VitaRed - Fuentes de Laboratorio',
       },
       {
         path: 'resultados-laboratorio/sincronizaciones',
@@ -532,7 +532,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/resultados-laboratorio/components/laboratory-sync-list/laboratory-sync-list'
           ).then((m) => m.LaboratorySyncList),
-        title: 'Hospital San Juan de Dios - Sincronizaciones de Laboratorio',
+        title: 'VitaRed - Sincronizaciones de Laboratorio',
       },
       {
         path: 'resultados-laboratorio/sincronizaciones/importar',
@@ -542,7 +542,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/resultados-laboratorio/components/laboratory-sync-import/laboratory-sync-import'
           ).then((m) => m.LaboratorySyncImport),
-        title: 'Hospital San Juan de Dios - Importar Lote de Resultados',
+        title: 'VitaRed - Importar Lote de Resultados',
       },
       {
         path: 'resultados-laboratorio/sincronizaciones/:id',
@@ -552,7 +552,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/resultados-laboratorio/components/laboratory-sync-detail/laboratory-sync-detail'
           ).then((m) => m.LaboratorySyncDetail),
-        title: 'Hospital San Juan de Dios - Informe de Sincronización',
+        title: 'VitaRed - Informe de Sincronización',
       },
       {
         path: 'resultados-laboratorio/:id',
@@ -562,7 +562,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/resultados-laboratorio/components/laboratory-result-detail/laboratory-result-detail'
           ).then((m) => m.LaboratoryResultDetail),
-        title: 'Hospital San Juan de Dios - Detalle de Resultado de Laboratorio',
+        title: 'VitaRed - Detalle de Resultado de Laboratorio',
       },
 
       {
@@ -573,7 +573,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/prescriptions/pages/prescription-issue/prescription-issue'
           ).then((m) => m.PrescriptionIssue),
-        title: 'Hospital San Juan de Dios - Emitir Receta',
+        title: 'VitaRed - Emitir Receta',
       },
       {
         path: 'recetas/:id',
@@ -582,7 +582,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/prescriptions/pages/prescription-detail/prescription-detail'
           ).then((m) => m.PrescriptionDetail),
-        title: 'Hospital San Juan de Dios - Detalle de Receta',
+        title: 'VitaRed - Detalle de Receta',
       },
       {
         path: 'recetas',
@@ -591,7 +591,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/prescriptions/pages/prescription-list/prescription-list'
           ).then((m) => m.PrescriptionList),
-        title: 'Hospital San Juan de Dios - Recetas Médicas',
+        title: 'VitaRed - Recetas Médicas',
       },
       // CU17: Tratamientos médicos (staff/médico)
       {
@@ -602,7 +602,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/treatments/pages/treatment-create/treatment-create'
           ).then((m) => m.TreatmentCreate),
-        title: 'Hospital San Juan de Dios - Crear Plan de Tratamiento',
+        title: 'VitaRed - Crear Plan de Tratamiento',
       },
       {
         path: 'tratamientos/avisos',
@@ -611,7 +611,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/treatments/pages/treatment-alerts/treatment-alerts'
           ).then((m) => m.TreatmentAlerts),
-        title: 'Hospital San Juan de Dios - Avisos de Tratamiento',
+        title: 'VitaRed - Avisos de Tratamiento',
       },
       {
         path: 'tratamientos/:id/cronograma',
@@ -620,7 +620,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/treatments/pages/treatment-schedule/treatment-schedule'
           ).then((m) => m.TreatmentSchedule),
-        title: 'Hospital San Juan de Dios - Cronograma de Tratamiento',
+        title: 'VitaRed - Cronograma de Tratamiento',
       },
       {
         path: 'tratamientos/:id',
@@ -629,7 +629,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/treatments/pages/treatment-detail/treatment-detail'
           ).then((m) => m.TreatmentDetail),
-        title: 'Hospital San Juan de Dios - Detalle de Tratamiento',
+        title: 'VitaRed - Detalle de Tratamiento',
       },
       {
         path: 'tratamientos',
@@ -638,21 +638,21 @@ export const routes: Routes = [
           import(
             './features/medical-records/treatments/pages/treatment-list/treatment-list'
           ).then((m) => m.TreatmentList),
-        title: 'Hospital San Juan de Dios - Tratamientos Médicos',
+        title: 'VitaRed - Tratamientos Médicos',
       },
       {
         path: 'teleconsulta',
         canActivate: [staffGuard],
         loadComponent: () =>
           import('./features/admin/consulta-virtual/consulta-virtual').then((m) => m.ConsultaVirtualComponent),
-        title: 'Hospital San Juan de Dios - Teleconsulta y Chat',
+        title: 'VitaRed - Teleconsulta y Chat',
       },
       {
         path: 'teleconsulta/:id',
         canActivate: [staffGuard],
         loadComponent: () =>
           import('./features/admin/consulta-virtual/consulta-virtual').then((m) => m.ConsultaVirtualComponent),
-        title: 'Hospital San Juan de Dios - Teleconsulta y Chat',
+        title: 'VitaRed - Teleconsulta y Chat',
       },
       {
         // Sin vista lista propia de HCE: se accede por paciente.
@@ -666,7 +666,7 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/components/document-list/document-list'
           ).then((m) => m.DocumentList),
-        title: 'Hospital San Juan de Dios - Documentos Clínicos',
+        title: 'VitaRed - Documentos Clínicos',
       },
       {
         path: 'documentos/:id',
@@ -675,14 +675,14 @@ export const routes: Routes = [
           import(
             './features/medical-records/documentos/components/document-detail/document-detail'
           ).then((m) => m.DocumentDetail),
-        title: 'Hospital San Juan de Dios - Detalle de Documento',
+        title: 'VitaRed - Detalle de Documento',
       },
       {
         path: 'bitacora',
         canActivate: [adminOnlyGuard],
         loadComponent: () =>
           import('./features/auth/audit/bitacora-page').then((m) => m.BitacoraPage),
-        title: 'Hospital San Juan de Dios - Bitácora de Auditoría',
+        title: 'VitaRed - Bitácora de Auditoría',
       },
       {
         path: 'backups',
@@ -691,7 +691,7 @@ export const routes: Routes = [
           import('./features/admin/backups/backups-page/backups-page').then(
             (m) => m.BackupsPage,
           ),
-        title: 'Hospital San Juan de Dios - Copias de Seguridad',
+        title: 'VitaRed - Copias de Seguridad',
       },
       {
         path: 'notificaciones',
@@ -699,7 +699,7 @@ export const routes: Routes = [
           import('./features/communications/notificaciones/notificaciones-center.component').then(
             (m) => m.NotificacionesCenterComponent,
           ),
-        title: 'Hospital San Juan de Dios - Notificaciones',
+        title: 'VitaRed - Notificaciones',
       },
     ],
   },
@@ -710,7 +710,7 @@ export const routes: Routes = [
       import('./features/appointments/doctor-entity-links/inbox/doctor-entity-links-inbox').then(
         (m) => m.DoctorEntityLinksInbox,
       ),
-    title: 'Hospital San Juan de Dios - Mis Vínculos Médicos',
+    title: 'VitaRed - Mis Vínculos Médicos',
   },
   {
     path: 'clinica-inactiva',
@@ -718,13 +718,13 @@ export const routes: Routes = [
       import('./features/errors/clinica-inactiva/clinica-inactiva').then(
         (m) => m.ClinicaInactiva,
       ),
-    title: 'Hospital San Juan de Dios - Clínica Inactiva',
+    title: 'VitaRed - Clínica Inactiva',
   },
   {
     path: 'sin-permisos',
     loadComponent: () =>
       import('./features/errors/sin-permisos/sin-permisos').then((m) => m.SinPermisos),
-    title: 'Hospital San Juan de Dios - Acceso Denegado',
+    title: 'VitaRed - Acceso Denegado',
   },
 
   // =========================================================================
@@ -737,7 +737,7 @@ export const routes: Routes = [
       import('./features/appointments/doctor-profile/medicos-list/medicos-list').then(
         (m) => m.MedicosList,
       ),
-    title: 'Hospital San Juan de Dios - Médicos',
+    title: 'VitaRed - Médicos',
   },
   {
     path: 'medicos/nuevo',
@@ -746,7 +746,7 @@ export const routes: Routes = [
       import('./features/appointments/doctor-profile/medico-nuevo/medico-nuevo').then(
         (m) => m.MedicoNuevo,
       ),
-    title: 'Hospital San Juan de Dios - Nuevo Perfil Médico',
+    title: 'VitaRed - Nuevo Perfil Médico',
   },
   {
     path: 'medicos/:id',
@@ -755,7 +755,7 @@ export const routes: Routes = [
       import('./features/appointments/doctor-profile/medico-detail/medico-detail').then(
         (m) => m.MedicoDetail,
       ),
-    title: 'Hospital San Juan de Dios - Perfil Médico',
+    title: 'VitaRed - Perfil Médico',
   },
   {
     path: 'mi-perfil-medico',
@@ -765,7 +765,7 @@ export const routes: Routes = [
       import('./features/appointments/doctor-profile/medico-detail/medico-detail').then(
         (m) => m.MedicoDetail,
       ),
-    title: 'Hospital San Juan de Dios - Mi Perfil Médico',
+    title: 'VitaRed - Mi Perfil Médico',
   },
   {
     path: 'doctor-dashboard',
@@ -774,7 +774,7 @@ export const routes: Routes = [
       import('./features/appointments/doctor-profile/doctor-dashboard/doctor-dashboard').then(
         (m) => m.DoctorDashboard,
       ),
-    title: 'Hospital San Juan de Dios - Panel Médico',
+    title: 'VitaRed - Panel Médico',
   },
   {
     path: 'appointments/agenda',
@@ -783,7 +783,7 @@ export const routes: Routes = [
       import('./features/appointments/agenda/medical-agenda-page/medical-agenda-page').then(
         (m) => m.MedicalAgendaPage,
       ),
-    title: 'Hospital San Juan de Dios - Agenda Médica',
+    title: 'VitaRed - Agenda Médica',
   },
   {
     path: 'agenda',
@@ -792,7 +792,7 @@ export const routes: Routes = [
       import('./features/appointments/agenda/medical-agenda-page/medical-agenda-page').then(
         (m) => m.MedicalAgendaPage,
       ),
-    title: 'Hospital San Juan de Dios - Agenda Médica',
+    title: 'VitaRed - Agenda Médica',
   },
   {
     path: 'medicos/:id/agenda',
@@ -801,28 +801,28 @@ export const routes: Routes = [
       import('./features/appointments/agenda/medical-agenda-page/medical-agenda-page').then(
         (m) => m.MedicalAgendaPage,
       ),
-    title: 'Hospital San Juan de Dios - Agenda Médica',
+    title: 'VitaRed - Agenda Médica',
   },
   {
     path: 'appointments/consultas',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/appointments/consultas/consultas').then((m) => m.ConsultasComponent),
-    title: 'Hospital San Juan de Dios - Consultas y Citas',
+    title: 'VitaRed - Consultas y Citas',
   },
   {
     path: 'consultas',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/appointments/consultas/consultas').then((m) => m.ConsultasComponent),
-    title: 'Hospital San Juan de Dios - Consultas y Citas',
+    title: 'VitaRed - Consultas y Citas',
   },
   {
     path: 'citas',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/appointments/consultas/consultas').then((m) => m.ConsultasComponent),
-    title: 'Hospital San Juan de Dios - Gestión de Citas',
+    title: 'VitaRed - Gestión de Citas',
   },
   {
     path: 'mis-citas',
@@ -831,7 +831,7 @@ export const routes: Routes = [
       import('./features/appointments/mis-citas/mis-citas.component').then(
         (m) => m.MisCitasComponent
       ),
-    title: 'Hospital San Juan de Dios - Mis Citas',
+    title: 'VitaRed - Mis Citas',
   },
   // =========================================================================
   // CU19: Pagos de citas y teleconsultas + comprobantes digitales
@@ -843,7 +843,7 @@ export const routes: Routes = [
       import('./features/payments/payment-result/payment-result.component').then(
         (m) => m.PaymentResultComponent
       ),
-    title: 'Hospital San Juan de Dios - Resultado del Pago',
+    title: 'VitaRed - Resultado del Pago',
   },
   {
     path: 'pagos/checkout/:idCita',
@@ -852,7 +852,7 @@ export const routes: Routes = [
       import('./features/payments/payment-checkout/payment-checkout.component').then(
         (m) => m.PaymentCheckoutComponent
       ),
-    title: 'Hospital San Juan de Dios - Pago en Línea',
+    title: 'VitaRed - Pago en Línea',
   },
   {
     path: 'pagos',
@@ -861,14 +861,14 @@ export const routes: Routes = [
       import('./features/payments/payment-history/payment-history.component').then(
         (m) => m.PaymentHistoryComponent
       ),
-    title: 'Hospital San Juan de Dios - Mis Pagos',
+    title: 'VitaRed - Mis Pagos',
   },
   {
     path: 'mi-cola',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/appointments/live-queue/mi-cola/mi-cola').then((m) => m.MiCola),
-    title: 'Hospital San Juan de Dios - Mi Turno en Fila',
+    title: 'VitaRed - Mi Turno en Fila',
   },
   {
     path: 'mi-lista-espera',
@@ -878,7 +878,7 @@ export const routes: Routes = [
       import('./features/appointments/waitlist/mi-lista-espera/mi-lista-espera').then(
         (m) => m.MiListaEspera,
       ),
-    title: 'Hospital San Juan de Dios - Mi Lista de Espera',
+    title: 'VitaRed - Mi Lista de Espera',
   },
   {
     path: 'especialistas',
@@ -887,7 +887,7 @@ export const routes: Routes = [
       import('./features/appointments/specialist-search/specialist-search.component').then(
         (m) => m.SpecialistSearchComponent
       ),
-    title: 'Hospital San Juan de Dios - Buscar Especialistas',
+    title: 'VitaRed - Buscar Especialistas',
   },
   {
     path: 'appointments/specialist-search',
@@ -907,7 +907,7 @@ export const routes: Routes = [
           import('./features/medical-records/patient-profile/patient-list/patient-list').then(
             (m) => m.PatientList,
           ),
-        title: 'Hospital San Juan de Dios - Lista de Pacientes',
+        title: 'VitaRed - Lista de Pacientes',
       },
       {
         path: 'triage',
@@ -915,7 +915,7 @@ export const routes: Routes = [
           import('./features/medical-records/triage/triage.component').then(
             (m) => m.TriageComponent,
           ),
-        title: 'Hospital San Juan de Dios - Triaje y Evaluación de Urgencias',
+        title: 'VitaRed - Triaje y Evaluación de Urgencias',
       },
       {
         path: 'nuevo',
@@ -923,7 +923,7 @@ export const routes: Routes = [
           import('./features/medical-records/patient-profile/patient-form/patient-form').then(
             (m) => m.PatientForm,
           ),
-        title: 'Hospital San Juan de Dios - Nuevo Paciente',
+        title: 'VitaRed - Nuevo Paciente',
       },
       {
         path: ':id',
@@ -931,7 +931,7 @@ export const routes: Routes = [
           import('./features/medical-records/patient-profile/patient-detail/patient-detail').then(
             (m) => m.PatientDetail,
           ),
-        title: 'Hospital San Juan de Dios - Expediente del Paciente',
+        title: 'VitaRed - Expediente del Paciente',
       },
       {
         path: ':id/editar',
@@ -939,7 +939,7 @@ export const routes: Routes = [
           import('./features/medical-records/patient-profile/patient-form/patient-form').then(
             (m) => m.PatientForm,
           ),
-        title: 'Hospital San Juan de Dios - Editar Paciente',
+        title: 'VitaRed - Editar Paciente',
       },
       {
         path: ':id/hce',
@@ -947,7 +947,7 @@ export const routes: Routes = [
           import('./features/medical-records/hce/hce-timeline/hce-timeline').then(
             (m) => m.HceTimeline,
           ),
-        title: 'Hospital San Juan de Dios - Historia Clínica Electrónica',
+        title: 'VitaRed - Historia Clínica Electrónica',
       },
       {
         path: ':id/consultas/nueva',
@@ -955,7 +955,7 @@ export const routes: Routes = [
           import('./features/medical-records/hce/consulta-editor/consulta-editor').then(
             (m) => m.ConsultaEditor,
           ),
-        title: 'Hospital San Juan de Dios - Registrar Consulta Médica',
+        title: 'VitaRed - Registrar Consulta Médica',
       },
     ],
   },
@@ -966,7 +966,7 @@ export const routes: Routes = [
       import('./features/medical-records/fichas/ficha-list/ficha-list').then(
         (m) => m.FichaListComponent,
       ),
-    title: 'Hospital San Juan de Dios - Fichas Médicas',
+    title: 'VitaRed - Fichas Médicas',
   },
   {
     path: 'fichas/nueva',
@@ -975,7 +975,7 @@ export const routes: Routes = [
       import('./features/medical-records/fichas/ficha-emision/ficha-emision').then(
         (m) => m.FichaEmisionComponent,
       ),
-    title: 'Hospital San Juan de Dios - Emitir Ficha Médica',
+    title: 'VitaRed - Emitir Ficha Médica',
   },
   {
     path: 'fichas/:id',
@@ -984,7 +984,7 @@ export const routes: Routes = [
       import('./features/medical-records/fichas/ficha-detalle/ficha-detalle').then(
         (m) => m.FichaDetalleComponent,
       ),
-    title: 'Hospital San Juan de Dios - Expediente Ficha Médica',
+    title: 'VitaRed - Expediente Ficha Médica',
   },
   {
     path: 'documentos',
@@ -993,7 +993,7 @@ export const routes: Routes = [
       import('./features/medical-records/documentos/components/document-list/document-list').then(
         (m) => m.DocumentList,
       ),
-    title: 'Hospital San Juan de Dios - Documentos Clínicos',
+    title: 'VitaRed - Documentos Clínicos',
   },
   {
     path: 'documentos/:id',
@@ -1002,7 +1002,7 @@ export const routes: Routes = [
       import('./features/medical-records/documentos/components/document-detail/document-detail').then(
         (m) => m.DocumentDetail,
       ),
-    title: 'Hospital San Juan de Dios - Detalle de Documento',
+    title: 'VitaRed - Detalle de Documento',
   },
   {
     path: 'documentos/paciente/:idPaciente/documento/:id',
@@ -1011,7 +1011,7 @@ export const routes: Routes = [
       import('./features/medical-records/documentos/components/document-detail/document-detail').then(
         (m) => m.DocumentDetail,
       ),
-    title: 'Hospital San Juan de Dios - Documento del Paciente',
+    title: 'VitaRed - Documento del Paciente',
   },
   {
     path: 'mis-documentos',
@@ -1021,7 +1021,7 @@ export const routes: Routes = [
       import('./features/medical-records/documentos/components/document-list/document-list').then(
         (m) => m.DocumentList,
       ),
-    title: 'Hospital San Juan de Dios - Mis Documentos Clínicos',
+    title: 'VitaRed - Mis Documentos Clínicos',
   },
   {
     path: 'mis-documentos/:id',
@@ -1030,7 +1030,7 @@ export const routes: Routes = [
       import('./features/medical-records/documentos/components/document-detail/document-detail').then(
         (m) => m.DocumentDetail,
       ),
-    title: 'Hospital San Juan de Dios - Mi Documento',
+    title: 'VitaRed - Mi Documento',
   },
 
   // CU10: Órdenes de Laboratorio
@@ -1041,7 +1041,7 @@ export const routes: Routes = [
       import('./features/medical-records/laboratory-orders/components/laboratory-order-list/laboratory-order-list').then(
         (m) => m.LaboratoryOrderList,
       ),
-    title: 'Hospital San Juan de Dios - Órdenes de Laboratorio',
+    title: 'VitaRed - Órdenes de Laboratorio',
   },
   {
     path: 'ordenes-laboratorio/nueva',
@@ -1050,7 +1050,7 @@ export const routes: Routes = [
       import('./features/medical-records/laboratory-orders/components/laboratory-order-form/laboratory-order-form').then(
         (m) => m.LaboratoryOrderForm,
       ),
-    title: 'Hospital San Juan de Dios - Nueva Orden de Laboratorio',
+    title: 'VitaRed - Nueva Orden de Laboratorio',
   },
   {
     path: 'ordenes-laboratorio/:id',
@@ -1059,7 +1059,7 @@ export const routes: Routes = [
       import('./features/medical-records/laboratory-orders/components/laboratory-order-detail/laboratory-order-detail').then(
         (m) => m.LaboratoryOrderDetail,
       ),
-    title: 'Hospital San Juan de Dios - Detalle Orden de Laboratorio',
+    title: 'VitaRed - Detalle Orden de Laboratorio',
   },
   {
     path: 'ordenes-laboratorio/:id/editar',
@@ -1068,7 +1068,7 @@ export const routes: Routes = [
       import('./features/medical-records/laboratory-orders/components/laboratory-order-form/laboratory-order-form').then(
         (m) => m.LaboratoryOrderForm,
       ),
-    title: 'Hospital San Juan de Dios - Editar Orden de Laboratorio',
+    title: 'VitaRed - Editar Orden de Laboratorio',
   },
 
   {
@@ -1079,7 +1079,7 @@ export const routes: Routes = [
       import('./features/medical-records/documentos/components/document-list/document-list').then(
         (m) => m.DocumentList,
       ),
-    title: 'Hospital San Juan de Dios - Mis Documentos Clínicos',
+    title: 'VitaRed - Mis Documentos Clínicos',
   },
   {
     path: 'mis-documentos/:id',
@@ -1088,7 +1088,7 @@ export const routes: Routes = [
       import('./features/medical-records/documentos/components/document-detail/document-detail').then(
         (m) => m.DocumentDetail,
       ),
-    title: 'Hospital San Juan de Dios - Mi Documento',
+    title: 'VitaRed - Mi Documento',
   },
   // CU16: orden obligatorio emitir → :id → base para que `emitir` nunca se
   // interprete como identificador. La ruta pública sigue sin `authGuard`.
@@ -1100,7 +1100,7 @@ export const routes: Routes = [
       import('./features/medical-records/prescriptions/pages/medicine-products/medicine-products').then(
         (m) => m.MedicineProducts,
       ),
-    title: 'Hospital San Juan de Dios - Productos farmacológicos',
+    title: 'VitaRed - Productos farmacológicos',
   },
   {
     path: 'recetas/emitir',
@@ -1110,7 +1110,7 @@ export const routes: Routes = [
       import('./features/medical-records/prescriptions/pages/prescription-issue/prescription-issue').then(
         (m) => m.PrescriptionIssue,
       ),
-    title: 'Hospital San Juan de Dios - Emitir Receta',
+    title: 'VitaRed - Emitir Receta',
   },
   {
     path: 'recetas/:id',
@@ -1119,7 +1119,7 @@ export const routes: Routes = [
       import('./features/medical-records/prescriptions/pages/prescription-detail/prescription-detail').then(
         (m) => m.PrescriptionDetail,
       ),
-    title: 'Hospital San Juan de Dios - Detalle de Receta',
+    title: 'VitaRed - Detalle de Receta',
   },
   {
     path: 'recetas',
@@ -1128,7 +1128,7 @@ export const routes: Routes = [
       import('./features/medical-records/prescriptions/pages/prescription-list/prescription-list').then(
         (m) => m.PrescriptionList,
       ),
-    title: 'Hospital San Juan de Dios - Recetas Médicas',
+    title: 'VitaRed - Recetas Médicas',
   },
   // CU17: Tratamientos médicos (médico y paciente titular)
   {
@@ -1139,7 +1139,7 @@ export const routes: Routes = [
       import(
         './features/medical-records/treatments/pages/treatment-create/treatment-create'
       ).then((m) => m.TreatmentCreate),
-    title: 'Hospital San Juan de Dios - Crear Plan de Tratamiento',
+    title: 'VitaRed - Crear Plan de Tratamiento',
   },
   {
     path: 'tratamientos/avisos',
@@ -1148,7 +1148,7 @@ export const routes: Routes = [
       import(
         './features/medical-records/treatments/pages/treatment-alerts/treatment-alerts'
       ).then((m) => m.TreatmentAlerts),
-    title: 'Hospital San Juan de Dios - Avisos de Tratamiento',
+    title: 'VitaRed - Avisos de Tratamiento',
   },
   {
     path: 'tratamientos/:id/cronograma',
@@ -1157,7 +1157,7 @@ export const routes: Routes = [
       import(
         './features/medical-records/treatments/pages/treatment-schedule/treatment-schedule'
       ).then((m) => m.TreatmentSchedule),
-    title: 'Hospital San Juan de Dios - Cronograma de Tratamiento',
+    title: 'VitaRed - Cronograma de Tratamiento',
   },
   {
     path: 'tratamientos/:id',
@@ -1166,7 +1166,7 @@ export const routes: Routes = [
       import(
         './features/medical-records/treatments/pages/treatment-detail/treatment-detail'
       ).then((m) => m.TreatmentDetail),
-    title: 'Hospital San Juan de Dios - Detalle de Tratamiento',
+    title: 'VitaRed - Detalle de Tratamiento',
   },
   {
     path: 'tratamientos',
@@ -1175,7 +1175,7 @@ export const routes: Routes = [
       import(
         './features/medical-records/treatments/pages/treatment-list/treatment-list'
       ).then((m) => m.TreatmentList),
-    title: 'Hospital San Juan de Dios - Tratamientos Médicos',
+    title: 'VitaRed - Tratamientos Médicos',
   },
   {
     path: 'validar-receta/:codigo',
@@ -1183,7 +1183,7 @@ export const routes: Routes = [
       import('./features/medical-records/prescriptions/pages/prescription-public-validation/prescription-public-validation').then(
         (m) => m.PrescriptionPublicValidation,
       ),
-    title: 'Hospital San Juan de Dios - Validar Receta',
+    title: 'VitaRed - Validar Receta',
   },
 
   // =========================================================================
@@ -1194,7 +1194,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/communications/communications').then((m) => m.Communications),
-    title: 'Hospital San Juan de Dios - Comunicaciones',
+    title: 'VitaRed - Comunicaciones',
   },
   {
     path: 'analitica',
@@ -1208,7 +1208,7 @@ export const routes: Routes = [
     canActivate: [authGuard, permissionsGuard],
     data: { permissions: ['assistance:evaluate', 'assistance:read'] },
     loadComponent: () => import('./features/ai-assistant/ai-assistant').then((m) => m.AiAssistant),
-    title: 'Hospital San Juan de Dios - Asistente IA',
+    title: 'VitaRed - Asistente IA',
   },
 
   // =========================================================================
@@ -1219,7 +1219,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/teleconsulta-paciente/teleconsulta-paciente').then((m) => m.TeleconsultaPacienteComponent),
-    title: 'Hospital San Juan de Dios - Teleconsulta y Chat',
+    title: 'VitaRed - Teleconsulta y Chat',
   },
   {
     path: 'notificaciones',
@@ -1228,14 +1228,14 @@ export const routes: Routes = [
       import('./features/communications/notificaciones/notificaciones-center.component').then(
         (m) => m.NotificacionesCenterComponent,
       ),
-    title: 'Hospital San Juan de Dios - Notificaciones',
+    title: 'VitaRed - Notificaciones',
   },
   {
     path: 'citas/:id/teleconsulta',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/teleconsulta-paciente/teleconsulta-paciente').then((m) => m.TeleconsultaPacienteComponent),
-    title: 'Hospital San Juan de Dios - Teleconsulta y Chat',
+    title: 'VitaRed - Teleconsulta y Chat',
   },
 
   // Fallback

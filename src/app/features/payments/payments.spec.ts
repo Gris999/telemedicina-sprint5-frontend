@@ -80,7 +80,7 @@ const authMock = {
 };
 
 const tenantMock = {
-  clinicaNombre: signal('Hospital San Juan de Dios'),
+  clinicaNombre: signal('VitaRed'),
   currentTenant: signal(null),
   isSuperAdmin: signal(false),
 };

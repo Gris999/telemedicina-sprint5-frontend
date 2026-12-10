@@ -50,7 +50,7 @@ export interface SendChatMessageCommand {
 }
 
 export interface TeleconsultaViewDTO {
-  nombreClinica: string;          // "Hospital San Juan de Dios"
+  nombreClinica: string;          // "VitaRed"
   usuarioActivo: {
     idUsuario: number;
     nombre: string;

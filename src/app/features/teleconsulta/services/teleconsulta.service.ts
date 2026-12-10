@@ -9,7 +9,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { environment } from '../../../../environments/environment';
 
 const INITIAL_FALLBACK_DATA: TeleconsultaViewDTO = {
-  nombreClinica: 'Hospital San Juan de Dios',
+  nombreClinica: 'VitaRed',
   usuarioActivo: {
     idUsuario: 10,
     nombre: 'Carlos Pérez',

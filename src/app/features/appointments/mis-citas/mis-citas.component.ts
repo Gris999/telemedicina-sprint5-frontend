@@ -18,7 +18,7 @@ export interface PacienteCitaCard {
   estado: string;             // "CONFIRMADA" | "PENDIENTE" | "COMPLETADA" | "CANCELADA"
   estadoLabel: string;        // "Confirmada" | "Pago pendiente" | "Completada" | "Cancelada"
   clinicaCodigo: string;      // "SJ"
-  clinicaNombre: string;      // "Hospital San Juan de Dios"
+  clinicaNombre: string;      // "VitaRed"
   clinicaColorClass: string;  // Clases CSS para el tag de clínica
   horario: string;            // "17:00 – 17:30"
   modalidad: 'VIDEOCONSULTA' | 'PRESENCIAL';
@@ -56,7 +56,7 @@ export class MisCitasComponent implements OnInit {
   // Filtro de instituciones
   readonly instituciones = [
     'Todas las instituciones',
-    'Hospital San Juan de Dios'
+    'VitaRed'
   ];
   readonly institucionSeleccionada = signal<string>('Todas las instituciones');
 
@@ -167,7 +167,7 @@ export class MisCitasComponent implements OnInit {
             estado: estadoNorm,
             estadoLabel: estadoLabel,
             clinicaCodigo: 'SJ',
-            clinicaNombre: 'Hospital San Juan de Dios',
+            clinicaNombre: 'VitaRed',
             clinicaColorClass: 'bg-blue-100 text-blue-700 border-blue-200',
             horario: `${horaInicio} – ${horaFin}`,
             modalidad: (item.tipo_consulta || '').toUpperCase() === 'PRESENCIAL' ? 'PRESENCIAL' : 'VIDEOCONSULTA',

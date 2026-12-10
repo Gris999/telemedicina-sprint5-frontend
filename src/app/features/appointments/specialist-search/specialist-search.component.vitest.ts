@@ -121,7 +121,7 @@ describe('CU06 Specialist Search Frontend', () => {
         foto_url: null,
         matricula_profesional: 'MAT-2',
         descripcion_profesional: 'Médico cardiólogo.',
-        experiencia: 'Hospital San Juan de Dios.',
+        experiencia: 'VitaRed.',
         especialidades: [],
         servicios: [],
         disponibilidad: [],
